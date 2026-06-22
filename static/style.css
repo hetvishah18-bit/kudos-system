@@ -1,0 +1,74 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f7f7;
+    margin: 0;
+    color: #222;
+}
+
+header {
+    background: #1f2937;
+    color: white;
+    padding: 1rem 2rem;
+}
+
+header a {
+    color: white;
+    margin-right: 1rem;
+}
+
+main {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.card, .kudos-card {
+    background: white;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+}
+
+label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+select, textarea, input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.6rem;
+    margin-top: 0.3rem;
+}
+
+textarea {
+    min-height: 100px;
+}
+
+button {
+    margin-top: 1rem;
+    padding: 0.7rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.danger {
+    background: #b91c1c;
+    color: white;
+}
+
+.alert {
+    padding: 0.7rem;
+    border-radius: 4px;
+}
+
+.alert.success {
+    background: #dcfce7;
+}
+
+.alert.error {
+    background: #fee2e2;
+}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+    <h2>Give Kudos</h2>
+    <form method="post" action="{{ url_for('submit_kudos') }}">
+        <label for="sender_id">From</label>
+        <select name="sender_id" id="sender_id" required>
+            {% for user in users %}
+                <option value="{{ user.id }}">{{ user.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="recipient_id">To</label>
+        <select name="recipient_id" id="recipient_id" required>
+            {% for user in users %}
+                <option value="{{ user.id }}">{{ user.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="message">Message</label>
+        <textarea name="message" id="message" maxlength="500" required></textarea>
+
+        <button type="submit">Submit Kudos</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Recent Kudos</h2>
+    {% if kudos %}
+        {% for item in kudos %}
+            <article class="kudos-card">
+                <p><strong>{{ item.sender_name }}</strong> gave kudos to <strong>{{ item.recipient_name }}</strong></p>
+                <p>{{ item.message }}</p>
+                <small>{{ item.created_at }}</small>
+            </article>
+        {% endfor %}
+    {% else %}
+        <p>No kudos yet.</p>
+    {% endif %}
+</section>
+{% endblock %}
